@@ -86,7 +86,7 @@
       "next_expiration": { "name": "Prossima scadenza" },
       "days_to_next_expiration": { "name": "Giorni alla prossima scadenza" },
       "expiring_90_days": { "name": "In scadenza entro 90 giorni" },
-      "server_version": { "name": "Versione di Warracker" }
+      "server_version": { "name": "Versione del server" }
     },
     "binary_sensor": {
       "expiring_soon_alert": { "name": "Avviso garanzie in scadenza" }
