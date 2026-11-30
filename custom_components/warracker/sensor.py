@@ -116,6 +116,12 @@ DESCRIPTIONS: tuple[WarrackerSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data["expiring_within_90_days"],
     ),
+    WarrackerSensorDescription(
+        key="server_version",
+        translation_key="server_version",
+        icon="mdi:information-outline",
+        value_fn=lambda data: data["server_version"],
+    ),
 )
 
 

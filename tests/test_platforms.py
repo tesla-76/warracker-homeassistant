@@ -68,6 +68,10 @@ async def test_sensor_states(hass: HomeAssistant, mock_api) -> None:
     assert days.state == "10"
     assert days.attributes["unit_of_measurement"] == "d"
 
+    version = hass.states.get(entities[f"{entry.entry_id}_server_version"])
+    assert version.state == "1.0.8"
+    assert version.attributes["icon"] == "mdi:information-outline"
+
 
 async def test_binary_sensor(hass: HomeAssistant, mock_api) -> None:
     entry, entities = await _setup_entry(hass)

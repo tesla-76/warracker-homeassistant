@@ -10,7 +10,8 @@
       "total_value": { "default": "mdi:cash-multiple" },
       "next_expiration": { "default": "mdi:calendar-star" },
       "days_to_next_expiration": { "default": "mdi:calendar-clock" },
-      "expiring_90_days": { "default": "mdi:calendar-month-outline" }
+      "expiring_90_days": { "default": "mdi:calendar-month-outline" },
+      "server_version": { "default": "mdi:information-outline" }
     },
     "binary_sensor": {
       "expiring_soon_alert": { "default": "mdi:clock-alert" }

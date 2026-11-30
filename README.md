@@ -46,6 +46,7 @@ One device per account, named `Warracker (<host>)`. Its page shows the Warracker
 | Next expiration | date sensor | First upcoming expiry; the next five are in the `warranties` attribute |
 | Days to next expiration | duration sensor | Days left, ready for automations |
 | Expiring within 90 days | sensor | Sum of Warracker's 90-day timeline |
+| Warracker version | sensor | Release of the Warracker server, read once from its about page |
 | Expiring soon alert | binary sensor | On while at least one warranty is inside the window |
 | Warranties | calendar | One all-day event per expiry (lifetime, archived and voided excluded) |
 | Refresh | button | Poll now instead of waiting for the interval |
@@ -135,6 +136,7 @@ Un device per account, chiamato `Warracker (<host>)`. La sua pagina mostra la ve
 | Prossima scadenza | sensore data | Prima scadenza futura; le successive cinque sono nell'attributo `warranties` |
 | Giorni alla prossima scadenza | sensore durata | Giorni residui, pronto per le automazioni |
 | In scadenza entro 90 giorni | sensore | Somma della timeline a 90 giorni di Warracker |
+| Versione di Warracker | sensore | Rilascio del server Warracker, letto una volta dalla pagina about |
 | Avviso garanzie in scadenza | binary sensor | On finché c'è almeno una garanzia nella finestra |
 | Garanzie | calendario | Un evento giornaliero per ogni scadenza (escluse a vita, archiviate e annullate) |
 | Aggiorna | pulsante | Aggiorna subito senza aspettare l'intervallo |

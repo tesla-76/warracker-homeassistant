@@ -75,6 +75,7 @@ class WarrackerData(TypedDict):
     next_expirations: list[Warranty]
     next_expiration_date: date | None
     days_to_next_expiration: int | None
+    server_version: str | None
 
 
 def _parse_date(value: Any) -> date | None:
@@ -284,4 +285,5 @@ class WarrackerCoordinator(DataUpdateCoordinator[WarrackerData]):
             days_to_next_expiration=(
                 (next_expiration_date - today).days if next_expiration_date else None
             ),
+            server_version=self.server_version,
         )

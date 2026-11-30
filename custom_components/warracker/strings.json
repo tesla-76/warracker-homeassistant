@@ -85,7 +85,8 @@
       "total_value": { "name": "Total value" },
       "next_expiration": { "name": "Next expiration" },
       "days_to_next_expiration": { "name": "Days to next expiration" },
-      "expiring_90_days": { "name": "Expiring within 90 days" }
+      "expiring_90_days": { "name": "Expiring within 90 days" },
+      "server_version": { "name": "Warracker version" }
     },
     "binary_sensor": {
       "expiring_soon_alert": { "name": "Expiring soon alert" }
