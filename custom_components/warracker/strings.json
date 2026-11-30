@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Warracker",
+        "description": "Enter the URL of your Warracker instance and the account Home Assistant should read. Data stays on your server.",
+        "data": {
+          "url": "URL",
+          "username": "Username or email",
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Base URL of Warracker, e.g. http://192.168.1.32",
+          "username": "Warracker username or email address",
+          "password": "Password of the Warracker account",
+          "verify_ssl": "Turn off for self-signed certificates"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Warracker",
+        "description": "Warracker rejected the stored credentials for {username}. Enter the new password.",
+        "data": {
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Warracker",
+        "description": "Change the server URL or the account Home Assistant reads.",
+        "data": {
+          "url": "URL",
+          "username": "Username or email",
+          "password": "Password",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Base URL of Warracker, e.g. http://192.168.1.32",
+          "username": "Warracker username or email address",
+          "password": "Password of the Warracker account",
+          "verify_ssl": "Turn off for self-signed certificates"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach Warracker. Check URL and SSL flag.",
+      "invalid_auth": "Authentication failed. Check username and password.",
+      "single_sign_on_only": "This Warracker refuses local sign-in (OIDC-only). Password authentication cannot be used.",
+      "rate_limited": "Too many failed logins. Wait a few minutes, then try again.",
+      "unknown": "Unexpected error. Check the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This Warracker account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Warracker options",
+        "description": "Polling, currency and calendar options.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "currency_code": "Currency code override",
+          "include_archived": "Include archived warranties in the calendar"
+        },
+        "data_description": {
+          "scan_interval": "Minutes between updates. Warranty data changes rarely.",
+          "currency_code": "ISO code such as EUR or USD. Leave empty to derive it from the Warracker currency symbol.",
+          "include_archived": "Archived warranties stay out of the calendar by default."
+        }
+      }
+    },
+    "error": {
+      "invalid_currency": "Use a three-letter ISO code such as EUR, USD or GBP, or leave the field empty."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total": { "name": "Warranties" },
+      "active": { "name": "Active warranties" },
+      "expiring_soon": { "name": "Expiring soon" },
+      "expired": { "name": "Expired warranties" },
+      "archived": { "name": "Archived warranties" },
+      "voided": { "name": "Voided warranties" },
+      "total_value": { "name": "Total value" },
+      "next_expiration": { "name": "Next expiration" },
+      "days_to_next_expiration": { "name": "Days to next expiration" },
+      "expiring_90_days": { "name": "Expiring within 90 days" }
+    },
+    "binary_sensor": {
+      "expiring_soon_alert": { "name": "Expiring soon alert" }
+    },
+    "calendar": {
+      "warranties": { "name": "Warranties" }
+    },
+    "button": {
+      "refresh": { "name": "Refresh" }
+    }
+  }
+}

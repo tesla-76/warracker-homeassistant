@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti a Warracker",
+        "description": "Inserisci l'URL della tua istanza Warracker e l'account che Home Assistant deve leggere. I dati restano sul tuo server.",
+        "data": {
+          "url": "URL",
+          "username": "Nome utente o email",
+          "password": "Password",
+          "verify_ssl": "Verifica il certificato SSL"
+        },
+        "data_description": {
+          "url": "URL di base di Warracker, ad esempio http://192.168.1.32",
+          "username": "Nome utente o indirizzo email dell'account Warracker",
+          "password": "Password dell'account Warracker",
+          "verify_ssl": "Disattivala per i certificati autofirmati"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Riautentica Warracker",
+        "description": "Warracker ha rifiutato le credenziali salvate per {username}. Inserisci la nuova password.",
+        "data": {
+          "password": "Password",
+          "verify_ssl": "Verifica il certificato SSL"
+        }
+      },
+      "reconfigure": {
+        "title": "Riconfigura Warracker",
+        "description": "Cambia l'URL del server o l'account che Home Assistant deve leggere.",
+        "data": {
+          "url": "URL",
+          "username": "Nome utente o email",
+          "password": "Password",
+          "verify_ssl": "Verifica il certificato SSL"
+        },
+        "data_description": {
+          "url": "URL di base di Warracker, ad esempio http://192.168.1.32",
+          "username": "Nome utente o indirizzo email dell'account Warracker",
+          "password": "Password dell'account Warracker",
+          "verify_ssl": "Disattivala per i certificati autofirmati"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile raggiungere Warracker. Controlla l'URL e l'opzione SSL.",
+      "invalid_auth": "Autenticazione non riuscita. Controlla nome utente e password.",
+      "single_sign_on_only": "Questa istanza Warracker rifiuta l'accesso locale (solo OIDC). L'autenticazione con password non è utilizzabile.",
+      "rate_limited": "Troppi tentativi di accesso falliti. Attendi qualche minuto e riprova.",
+      "unknown": "Errore imprevisto. Controlla il log di Home Assistant per i dettagli."
+    },
+    "abort": {
+      "already_configured": "Questo account Warracker è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Warracker",
+        "description": "Intervallo di aggiornamento, valuta e calendario.",
+        "data": {
+          "scan_interval": "Intervallo di aggiornamento",
+          "currency_code": "Codice valuta manuale",
+          "include_archived": "Includi le garanzie archiviate nel calendario"
+        },
+        "data_description": {
+          "scan_interval": "Minuti tra un aggiornamento e l'altro. I dati delle garanzie cambiano raramente.",
+          "currency_code": "Codice ISO come EUR o USD. Lascia vuoto per ricavarlo dal simbolo valuta di Warracker.",
+          "include_archived": "Per impostazione predefinita le garanzie archiviate restano fuori dal calendario."
+        }
+      }
+    },
+    "error": {
+      "invalid_currency": "Usa un codice ISO di tre lettere come EUR, USD o GBP, oppure lascia il campo vuoto."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total": { "name": "Garanzie" },
+      "active": { "name": "Garanzie attive" },
+      "expiring_soon": { "name": "In scadenza" },
+      "expired": { "name": "Garanzie scadute" },
+      "archived": { "name": "Garanzie archiviate" },
+      "voided": { "name": "Garanzie annullate" },
+      "total_value": { "name": "Valore totale" },
+      "next_expiration": { "name": "Prossima scadenza" },
+      "days_to_next_expiration": { "name": "Giorni alla prossima scadenza" },
+      "expiring_90_days": { "name": "In scadenza entro 90 giorni" }
+    },
+    "binary_sensor": {
+      "expiring_soon_alert": { "name": "Avviso garanzie in scadenza" }
+    },
+    "calendar": {
+      "warranties": { "name": "Garanzie" }
+    },
+    "button": {
+      "refresh": { "name": "Aggiorna" }
+    }
+  }
+}

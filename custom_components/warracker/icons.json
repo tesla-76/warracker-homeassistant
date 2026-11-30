@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "sensor": {
+      "total": { "default": "mdi:clipboard-list-outline" },
+      "active": { "default": "mdi:shield-check-outline" },
+      "expiring_soon": { "default": "mdi:clock-alert-outline" },
+      "expired": { "default": "mdi:shield-off-outline" },
+      "archived": { "default": "mdi:archive-outline" },
+      "voided": { "default": "mdi:cancel" },
+      "total_value": { "default": "mdi:cash-multiple" },
+      "next_expiration": { "default": "mdi:calendar-star" },
+      "days_to_next_expiration": { "default": "mdi:calendar-clock" },
+      "expiring_90_days": { "default": "mdi:calendar-month-outline" }
+    },
+    "binary_sensor": {
+      "expiring_soon_alert": { "default": "mdi:clock-alert" }
+    },
+    "calendar": {
+      "warranties": { "default": "mdi:calendar-month" }
+    },
+    "button": {
+      "refresh": { "default": "mdi:refresh" }
+    }
+  }
+}
