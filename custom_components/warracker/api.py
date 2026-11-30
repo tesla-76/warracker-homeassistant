@@ -12,6 +12,7 @@ including the browser one.
 from __future__ import annotations
 
 import logging
+import re
 import ssl
 from typing import Any
 from urllib.parse import urlparse, urlunparse
@@ -24,6 +25,7 @@ from .const import (
     API_STATISTICS,
     DEFAULT_TIMEOUT_SECONDS,
     LOGIN_LOCKOUT_SECONDS,
+    SERVER_VERSION_PAGE,
 )
 from .exceptions import (
     WarrackerAuthError,
@@ -36,6 +38,16 @@ from .exceptions import (
 _LOGGER = logging.getLogger(__name__)
 
 USER_AGENT = "HomeAssistant-Warracker/0.1.0"
+
+# The about page prints the release inside <div id="versionDisplay">Version
+# v1.0.8</div>. The id is stable; the wording around it is translated, so the
+# patterns fall back from the marked element to a plain "Version vX" match.
+_VERSION_ELEMENT = re.compile(
+    r"""id=["']versionDisplay["'][^>]*>\s*([^<]{0,40})""", re.IGNORECASE
+)
+_VERSION_LABELLED = re.compile(r"version\s*v?(\d+(?:\.\d+)+)", re.IGNORECASE)
+_VERSION_BARE = re.compile(r"\bv(\d+(?:\.\d+)+)\b", re.IGNORECASE)
+_NUMBER = re.compile(r"(\d+(?:\.\d+)+)")
 
 
 def normalize_base_url(raw: str) -> str:
@@ -62,6 +74,16 @@ def base_url_host(base_url: str) -> str:
     """Return ``host[:port]`` for identifiers and device names."""
     parsed = urlparse(normalize_base_url(base_url))
     return parsed.netloc or base_url
+
+
+def parse_server_version(html: str) -> str | None:
+    """Extract the Warracker release from the about page markup."""
+    for pattern in (_VERSION_ELEMENT, _VERSION_LABELLED, _VERSION_BARE):
+        for match in pattern.finditer(html):
+            number = _NUMBER.search(match.group(1))
+            if number:
+                return number.group(1)
+    return None
 
 
 def _message_from_body(body: Any) -> str:
@@ -204,6 +226,32 @@ class WarrackerApi:
         if not isinstance(data, dict):
             raise WarrackerError("Unexpected statistics payload")
         return data
+
+    async def async_get_server_version(self) -> str | None:
+        """Read the release from the about page; ``None`` when unavailable.
+
+        Warracker's API carries no version, so this is the only source. It is
+        best effort: a failure must not break the poll, it just leaves the
+        device without a software version.
+        """
+        session = await self._get_session()
+        try:
+            async with session.get(
+                self.base_url + SERVER_VERSION_PAGE,
+                ssl=self.verify_ssl,
+            ) as resp:
+                if resp.status != 200:
+                    _LOGGER.debug("Warracker version page answered %s", resp.status)
+                    return None
+                html = await resp.text()
+        except (TimeoutError, aiohttp.ClientError) as err:
+            _LOGGER.debug("Could not read the Warracker version page: %s", err)
+            return None
+
+        version = parse_server_version(html)
+        if version is None:
+            _LOGGER.debug("Warracker version page carried no version number")
+        return version
 
     async def async_validate(self, username: str, password: str) -> dict[str, Any]:
         """Log in and probe one authenticated call. Returns the user object."""

@@ -32,7 +32,7 @@ Options (Settings → Devices & services → Warracker → Configure):
 
 ## Entities
 
-One device per account, named `Warracker (<host>)`.
+One device per account, named `Warracker (<host>)`. Its page shows the Warracker release as software version, read once from the instance's about page.
 
 | Entity | Type | Meaning |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Opzioni (Impostazioni → Dispositivi e servizi → Warracker → Configura):
 
 ## Entità
 
-Un device per account, chiamato `Warracker (<host>)`.
+Un device per account, chiamato `Warracker (<host>)`. La sua pagina mostra la versione di Warracker come versione software, letta una volta dalla pagina about dell'istanza.
 
 | Entità | Tipo | Significato |
 | --- | --- | --- |

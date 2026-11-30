@@ -161,6 +161,7 @@ class WarrackerCoordinator(DataUpdateCoordinator[WarrackerData]):
             verify_ssl=data.get(CONF_VERIFY_SSL, True),
         )
         self._preferences: dict[str, Any] | None = None
+        self.server_version: str | None = None
 
     async def _async_login(self) -> None:
         try:
@@ -225,6 +226,12 @@ class WarrackerCoordinator(DataUpdateCoordinator[WarrackerData]):
     async def _async_update_data(self) -> WarrackerData:
         statistics = await self._async_statistics()
         preferences = await self._async_preferences()
+
+        # Read once: the release only changes when the container is upgraded,
+        # and retrying keeps the device's software version from staying empty
+        # when the about page was unreachable at startup.
+        if self.server_version is None:
+            self.server_version = await self.api.async_get_server_version()
 
         warranties = [
             _parse_warranty(raw)

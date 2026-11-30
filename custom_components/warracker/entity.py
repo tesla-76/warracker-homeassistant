@@ -27,5 +27,6 @@ class WarrackerEntity(CoordinatorEntity[WarrackerCoordinator]):
             name=f"Warracker ({host})",
             manufacturer="Warracker",
             model="Warranty tracker",
+            sw_version=self.coordinator.server_version,
             configuration_url=base_url,
         )

@@ -209,5 +209,6 @@ def mock_api() -> Generator[AsyncMock]:
         instance.async_login = AsyncMock(return_value=MOCK_USER)
         instance.async_get_preferences = AsyncMock(return_value=MOCK_PREFERENCES)
         instance.async_get_statistics = AsyncMock(return_value=build_statistics())
+        instance.async_get_server_version = AsyncMock(return_value="1.0.8")
         instance.async_close = AsyncMock(return_value=None)
         yield instance

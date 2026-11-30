@@ -6,6 +6,7 @@ from datetime import datetime, time, timedelta
 
 from homeassistant.components.calendar import DOMAIN as CALENDAR_DOMAIN
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -115,6 +116,21 @@ async def test_refresh_button(hass: HomeAssistant, mock_api) -> None:
     await hass.async_block_till_done()
 
     assert mock_api.async_get_statistics.await_count == 1
+
+
+async def test_device_reports_server_version(hass: HomeAssistant, mock_api) -> None:
+    entry, _ = await _setup_entry(hass)
+
+    registry = dr.async_get(hass)
+    device = registry.async_get_device(identifiers={(DOMAIN, entry.entry_id)})
+    assert device is not None
+    assert device.sw_version == "1.0.8"
+    assert device.configuration_url == MOCK_CONFIG["url"]
+
+    # The about page is read once, not on every poll.
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+    assert mock_api.async_get_server_version.await_count == 1
 
 
 async def test_diagnostics_redacts_credentials(hass: HomeAssistant, mock_api) -> None:

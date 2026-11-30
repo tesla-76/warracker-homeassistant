@@ -31,6 +31,10 @@ API_LOGIN: Final = "/api/auth/login"
 API_PREFERENCES: Final = "/api/auth/preferences"
 API_STATISTICS: Final = "/api/statistics"
 
+# Warracker exposes no version in its API: the release is printed on this
+# static page, which needs no authentication.
+SERVER_VERSION_PAGE: Final = "/about.html"
+
 # Mirrors CURRENCY_SYMBOL_TO_CODE in Warracker's backend/statistics_routes.py.
 # Total Value is computed server-side for this code, so the map has to match
 # the server exactly, including the ambiguous symbols it resolves one way
