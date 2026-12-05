@@ -130,6 +130,9 @@ async def test_device_reports_server_version(hass: HomeAssistant, mock_api) -> N
     assert device is not None
     assert device.sw_version == "1.0.8"
     assert device.configuration_url == MOCK_CONFIG["url"]
+    # A service device, so HA labels sw_version as "Version", not "Firmware".
+    assert device.entry_type == "service"
+    assert device.hw_version is None
 
     # The about page is read once, not on every poll.
     await entry.runtime_data.async_refresh()

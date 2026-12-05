@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import base_url_host
@@ -28,5 +28,8 @@ class WarrackerEntity(CoordinatorEntity[WarrackerCoordinator]):
             manufacturer="Warracker",
             model="Warranty tracker",
             sw_version=self.coordinator.server_version,
+            # The device stands for a server, not hardware: Home Assistant then
+            # labels sw_version as "Version" instead of "Firmware".
+            entry_type=DeviceEntryType.SERVICE,
             configuration_url=base_url,
         )
